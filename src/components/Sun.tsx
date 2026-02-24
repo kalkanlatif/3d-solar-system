@@ -17,7 +17,7 @@ const Sun = forwardRef<THREE.Mesh, SunProps>(({ showLabels, onSelect, isSelected
   const meshRef = useRef<THREE.Mesh>(null!);
   const coronaRef = useRef<THREE.Mesh>(null!);
   const elapsedRef = useRef(0);
-  const texture = useMemo(() => getOrCreateTexture('sun', 128), []);
+  const texture = useMemo(() => getOrCreateTexture('sun', 256), []);
 
   // Sync forwarded ref with internal ref
   useEffect(() => {
@@ -42,13 +42,13 @@ const Sun = forwardRef<THREE.Mesh, SunProps>(({ showLabels, onSelect, isSelected
 
   return (
     <group>
-      {/* Outer corona */}
+      {/* Outer corona — wide diffuse glow */}
       <mesh ref={coronaRef}>
-        <sphereGeometry args={[SUN_DATA.radius * 1.25, 24, 24]} />
+        <sphereGeometry args={[SUN_DATA.radius * 1.45, 32, 32]} />
         <meshBasicMaterial
-          color="#FFAA44"
+          color="#FF7700"
           transparent
-          opacity={0.12}
+          opacity={0.07}
           side={THREE.BackSide}
           depthWrite={false}
         />
@@ -56,11 +56,23 @@ const Sun = forwardRef<THREE.Mesh, SunProps>(({ showLabels, onSelect, isSelected
 
       {/* Mid glow */}
       <mesh>
-        <sphereGeometry args={[SUN_DATA.radius * 1.1, 24, 24]} />
+        <sphereGeometry args={[SUN_DATA.radius * 1.2, 32, 32]} />
         <meshBasicMaterial
-          color="#FFCC00"
+          color="#FFBB00"
           transparent
-          opacity={0.15}
+          opacity={0.13}
+          side={THREE.BackSide}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* Inner glow */}
+      <mesh>
+        <sphereGeometry args={[SUN_DATA.radius * 1.06, 32, 32]} />
+        <meshBasicMaterial
+          color="#FFF0A0"
+          transparent
+          opacity={0.18}
           side={THREE.BackSide}
           depthWrite={false}
         />
