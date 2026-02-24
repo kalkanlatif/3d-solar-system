@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import { Text, Billboard, Line, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { PlanetData, MOONS, MoonData } from '@/lib/planetData';
-import { getOrCreateTexture, getOrCreateRingTexture } from '@/lib/textureGen';
+import { getOrCreateTexture, getOrCreateNormalMap, getOrCreateRingTexture } from '@/lib/textureGen';
 import Moon from './Moon';
 
 interface PlanetProps {
@@ -29,7 +29,8 @@ export default function Planet({
   const [hovered, setHovered] = useState(false);
 
   // Use pre-cached textures - no GPU uploads during mount
-  const texture = useMemo(() => getOrCreateTexture(data.textureType, 128), [data.textureType]);
+  const texture = useMemo(() => getOrCreateTexture(data.textureType, 256), [data.textureType]);
+  const normalMap = useMemo(() => getOrCreateNormalMap(data.textureType, 256), [data.textureType]);
   const ringTexture = useMemo(
     () => data.hasRings ? getOrCreateRingTexture(data.ringColor || '#aaaaaa', '#ffffff') : null,
     [data.hasRings, data.ringColor]
@@ -113,6 +114,8 @@ export default function Planet({
           <sphereGeometry args={[data.radius, 32, 32]} />
           <meshStandardMaterial
             map={texture}
+            normalMap={normalMap}
+            normalScale={new THREE.Vector2(1.2, 1.2)}
             roughness={data.roughness}
             metalness={data.metalness}
             emissive={isSelected ? new THREE.Color(data.color) : new THREE.Color(0x000000)}
